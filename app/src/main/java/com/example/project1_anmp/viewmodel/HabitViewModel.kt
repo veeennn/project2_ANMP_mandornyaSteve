@@ -36,6 +36,31 @@ class HabitViewModel(application: Application) : AndroidViewModel(application), 
             habitsLD.postValue(db.habitDao().selectAllHabit())
         }
     }
+    fun Add(uuid: Int){
+        launch {
+            val db = buildDb(getApplication())
+            val habit = db.habitDao().selectHabit(uuid)
+            if(habit.progress < habit.goal){
+                habit.progress += 1
+            }
+            db.habitDao().updateHabit(habit)
+            habitsLD.postValue(db.habitDao().selectAllHabit())
+        }
+
+    }
+    fun Sub(uuid: Int){
+        launch {
+            val db = buildDb(getApplication())
+            val habit = db.habitDao().selectHabit(uuid)
+            if(habit.progress > 0)
+            {
+                habit.progress -= 1
+            }
+            db.habitDao().updateHabit(habit)
+            habitsLD.postValue(db.habitDao().selectAllHabit())
+        }
+
+    }
 
 //    private fun getNextId(): Int {
 //        val habits = habitsLD.value

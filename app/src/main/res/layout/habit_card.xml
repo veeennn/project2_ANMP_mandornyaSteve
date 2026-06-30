@@ -125,6 +125,8 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_weight="0"
+                    android:tag = "@{habit.uuid}"
+                    android:onClick="@{listener::onSub}"
                     android:text="-" />
 
                 <Button
@@ -133,6 +135,8 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_weight="0"
+                    android:tag = "@{habit.uuid}"
+                    android:onClick="@{listener::onAdd}"
                     android:text="+" />
 
             </LinearLayout>

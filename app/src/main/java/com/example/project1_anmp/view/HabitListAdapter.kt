@@ -3,6 +3,7 @@ package com.example.project1_anmp.view
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.Navigation
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
@@ -10,11 +11,12 @@ import com.example.project1_anmp.R
 import com.example.project1_anmp.viewmodel.HabitViewModel
 import com.example.project1_anmp.databinding.HabitCardBinding
 import com.example.project1_anmp.model.Habit
+import com.example.project1_anmp.viewmodel.DetailHabitViewModel
 import kotlin.text.get
 
 class HabitListAdapter(
-
-    val habits: ArrayList<Habit>) : RecyclerView.Adapter<HabitListAdapter.HabitViewHolder>(), HabitListListener {
+    val habits: ArrayList<Habit>,
+    private val viewModel: HabitViewModel) : RecyclerView.Adapter<HabitListAdapter.HabitViewHolder>(), HabitListListener {
     class HabitViewHolder(var binding: HabitCardBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -76,6 +78,16 @@ class HabitListAdapter(
         val uuid = v.tag.toString().toInt()
         val action = DashboardFragmentDirections.actionEditTodoFragment(uuid)
         Navigation.findNavController(v).navigate(action)
+    }
+
+    override fun onAdd(v: View) {
+        val uuid = v.tag.toString().toInt()
+        viewModel.Add(uuid)
+    }
+
+    override fun onSub(v: View) {
+        val uuid = v.tag.toString().toInt()
+        viewModel.Sub(uuid)
     }
 
     override fun getItemCount(): Int {return habits.size}
