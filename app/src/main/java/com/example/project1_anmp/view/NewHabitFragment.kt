@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.Navigation
 import androidx.navigation.findNavController
+import com.example.project1_anmp.R
 import com.example.project1_anmp.viewmodel.HabitViewModel
 import com.example.project1_anmp.databinding.FragmentNewHabitBinding
 import com.example.project1_anmp.model.Habit
