@@ -10,9 +10,7 @@ android {
     buildFeatures{
         viewBinding = true
     }
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.project1_anmp"

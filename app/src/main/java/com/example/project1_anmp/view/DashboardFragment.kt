@@ -16,7 +16,7 @@ import com.example.project1_anmp.databinding.FragmentDashboardBinding
 class DashboardFragment : Fragment() {
     private lateinit var binding: FragmentDashboardBinding
     private lateinit var viewModel: HabitViewModel
-    private val habitListAdapter = HabitListAdapter(arrayListOf())
+    private lateinit var habitListAdapter : HabitListAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -30,6 +30,7 @@ class DashboardFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         viewModel = ViewModelProvider(this).get(HabitViewModel::class.java)
+        habitListAdapter = HabitListAdapter(arrayListOf(), viewModel)
         viewModel.refresh()
         binding.recyclerView.layoutManager = LinearLayoutManager(context)
         binding.recyclerView.adapter = habitListAdapter

@@ -23,6 +23,12 @@ class DetailHabitViewModel (application: Application)
             db.habitDao().insertAll(*list.toTypedArray())
         }
     }
+    fun update(habit: Habit) {
+        launch {
+            val db = buildDb(getApplication())
+            db.habitDao().updateHabit(habit)
+        }
+    }
     override val coroutineContext: CoroutineContext
         get() = job + Dispatchers.IO
     fun fetch(uuid:Int) {
