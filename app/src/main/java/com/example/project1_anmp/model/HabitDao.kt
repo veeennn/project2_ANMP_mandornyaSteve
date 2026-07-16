@@ -5,6 +5,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 
 @Dao
 interface HabitDao {
@@ -19,5 +20,8 @@ interface HabitDao {
 
     @Delete
     fun deleteHabit(habit:Habit)
+
+    @Update
+    fun updateHabit(habit: Habit)
 
 }

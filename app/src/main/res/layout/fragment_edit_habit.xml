@@ -5,9 +5,7 @@
         <variable
             name="habit"
             type="com.example.project1_anmp.model.Habit" />
-        <variable
-            name="listener"
-            type="com.example.project1_anmp.view.HabitListListener" />
+
         </data>
     <FrameLayout
         android:layout_width="match_parent"

@@ -30,7 +30,7 @@ class DashboardFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         viewModel = ViewModelProvider(this).get(HabitViewModel::class.java)
-        habitListAdapter = HabitListAdapter(arrayListOf(), viewModel)
+        habitListAdapter = HabitListAdapter(arrayListOf())
         viewModel.refresh()
         binding.recyclerView.layoutManager = LinearLayoutManager(context)
         binding.recyclerView.adapter = habitListAdapter

@@ -9,6 +9,7 @@ android {
     namespace = "com.example.project1_anmp"
     buildFeatures{
         viewBinding = true
+        dataBinding = true
     }
     compileSdk = 36
 
