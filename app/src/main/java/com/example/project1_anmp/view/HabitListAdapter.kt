@@ -25,34 +25,33 @@ class HabitListAdapter(
     override fun onBindViewHolder(holder: HabitViewHolder, position: Int) {
         val habit = habits[position]
         Log.d("Adapter", "Binding position $position")
-        holder.binding.txtName.text = habit.name
-        holder.binding.txtDesc.text = habit.description
+        holder.binding.habit = habit
 
-        if (habit.unit == "") {
-            holder.binding.txtProgress.text = habit.progress.toString() + " / " + habit.goal.toString()
-        } else {
-            holder.binding.txtProgress.text = habit.progress.toString() + " / " + habit.goal.toString() + " " + habit.unit
-        }
-
-        holder.binding.progressBar.max = habit.goal
-        holder.binding.progressBar.progress = habit.progress
-
-        if (habit.progress >= habit.goal) {
-            holder.binding.txtStatus.text = "Completed"
-            holder.binding.btnPlus.isEnabled = false
-        } else {
-            holder.binding.txtStatus.text = "In Progress"
-            holder.binding.btnPlus.isEnabled = true
-        }
-
-        if (habit.progress > 0) {
-            holder.binding.btnMinus.isEnabled = true
-        } else {
-            holder.binding.btnMinus.isEnabled = false
-        }
-
-        val iconRes = getIconRes(habit.iconName)
-        holder.binding.imageView3.setImageResource(iconRes)
+//        if (habit.unit == "") {
+//            holder.binding.txtProgress.text = habit.progress.toString() + " / " + habit.goal.toString()
+//        } else {
+//            holder.binding.txtProgress.text = habit.progress.toString() + " / " + habit.goal.toString() + " " + habit.unit
+//        }
+//
+//        holder.binding.progressBar.max = habit.goal
+//        holder.binding.progressBar.progress = habit.progress
+//
+//        if (habit.progress >= habit.goal) {
+//            holder.binding.txtStatus.text = "Completed"
+//            holder.binding.btnPlus.isEnabled = false
+//        } else {
+//            holder.binding.txtStatus.text = "In Progress"
+//            holder.binding.btnPlus.isEnabled = true
+//        }
+//
+//        if (habit.progress > 0) {
+//            holder.binding.btnMinus.isEnabled = true
+//        } else {
+//            holder.binding.btnMinus.isEnabled = false
+//        }
+//
+//        val iconRes = getIconRes(habit.iconName)
+//        holder.binding.imageView3.setImageResource(iconRes)
 
 //        holder.binding.btnPlus.setOnClickListener {
 //            viewModel.incrementProgress(habit.id)
@@ -61,10 +60,10 @@ class HabitListAdapter(
 //        holder.binding.btnMinus.setOnClickListener {
 //            viewModel.decrementProgress(habit.id)
 //        }
-        holder.binding.txtName.setOnClickListener {
-            val action = DashboardFragmentDirections.actionEditTodoFragment(habits[position].uuid)
-                    it.findNavController().navigate(action)
-        }
+//        holder.binding.txtName.setOnClickListener {
+//            val action = DashboardFragmentDirections.actionEditTodoFragment(habits[position].uuid)
+//                    it.findNavController().navigate(action)
+//        }
 
 
 
@@ -74,7 +73,7 @@ class HabitListAdapter(
 
     fun updateHabitList(newHabits: List<Habit>) {
         habits.clear()
-        habits.addAll(habits)
+        habits.addAll(newHabits)
         notifyDataSetChanged()
     }
 
