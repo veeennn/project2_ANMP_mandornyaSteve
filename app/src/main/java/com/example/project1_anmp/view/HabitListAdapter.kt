@@ -9,6 +9,7 @@ import com.example.project1_anmp.R
 import com.example.project1_anmp.viewmodel.HabitViewModel
 import com.example.project1_anmp.databinding.HabitCardBinding
 import com.example.project1_anmp.model.Habit
+import android.view.View
 import kotlin.text.get
 
 class HabitListAdapter(
@@ -30,7 +31,46 @@ class HabitListAdapter(
         holder.binding.listener = this
     }
 
-    override fun onClick(v: android.view.View) {
+    //        if (habit.unit == "") {
+//            holder.binding.txtProgress.text = habit.progress.toString() + " / " + habit.goal.toString()
+//        } else {
+//            holder.binding.txtProgress.text = habit.progress.toString() + " / " + habit.goal.toString() + " " + habit.unit
+//        }
+//
+//        holder.binding.progressBar.max = habit.goal
+//        holder.binding.progressBar.progress = habit.progress
+//
+//        if (habit.progress >= habit.goal) {
+//            holder.binding.txtStatus.text = "Completed"
+//            holder.binding.btnPlus.isEnabled = false
+//        } else {
+//            holder.binding.txtStatus.text = "In Progress"
+//            holder.binding.btnPlus.isEnabled = true
+//        }
+//
+//        if (habit.progress > 0) {
+//            holder.binding.btnMinus.isEnabled = true
+//        } else {
+//            holder.binding.btnMinus.isEnabled = false
+//        }
+//
+//        val iconRes = getIconRes(habit.iconName)
+//        holder.binding.imageView3.setImageResource(iconRes)
+
+//        holder.binding.btnPlus.setOnClickListener {
+//            viewModel.incrementProgress(habit.id)
+//        }
+//
+//        holder.binding.btnMinus.setOnClickListener {
+//            viewModel.decrementProgress(habit.id)
+//        }
+//        holder.binding.txtName.setOnClickListener {
+//            val action = DashboardFragmentDirections.actionEditTodoFragment(habits[position].uuid)
+//                    it.findNavController().navigate(action)
+//        }
+
+
+    override fun onClick(v: View) {
         val uuid = v.tag as? Int
         uuid?.let {
             val action = DashboardFragmentDirections.actionEditTodoFragment(it)
@@ -38,7 +78,7 @@ class HabitListAdapter(
         }
     }
 
-    override fun onAdd(v: android.view.View) {
+    override fun onAdd(v: View) {
         val uuid = v.tag as? Int
         val habit = habits.find { it.uuid == uuid }
         habit?.let {
@@ -49,7 +89,7 @@ class HabitListAdapter(
         }
     }
 
-    override fun onSub(v: android.view.View) {
+    override fun onSub(v: View) {
         val uuid = v.tag as? Int
         val habit = habits.find { it.uuid == uuid }
         habit?.let {
@@ -67,9 +107,5 @@ class HabitListAdapter(
         habits.addAll(newHabits)
         notifyDataSetChanged()
     }
-
-    // getIconRes is handled by BindingAdapter now
-
-
 }
 

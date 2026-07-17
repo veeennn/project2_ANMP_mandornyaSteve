@@ -64,7 +64,6 @@ class EditHabitFragment : Fragment() {
     fun observeViewModel() {
         viewModel.habitLD.observe(viewLifecycleOwner, Observer {
             binding.habit = it
-            // Set spinner selection to match the habit's iconName
             val iconIndex = iconOptions.indexOf(it.iconName)
             if (iconIndex >= 0) {
                 binding.spinnerIcon.setSelection(iconIndex)
