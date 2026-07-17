@@ -15,12 +15,10 @@ abstract class HabitDatabase:RoomDatabase() {
 
         fun buildDatabase(context: Context) =
             Room.databaseBuilder(context.applicationContext, HabitDatabase::class.java,DB_NAME).build() //pakai import mungkin salah
-        operator fun invoke(context:Context) {
-            if(instance != null) {
-                synchronized(LOCK) {
-                    instance ?: buildDatabase(context).also {
-                        instance = it
-                    }
+        operator fun invoke(context:Context): HabitDatabase {
+            return instance ?: synchronized(LOCK) {
+                instance ?: buildDatabase(context).also {
+                    instance = it
                 }
             }
         }

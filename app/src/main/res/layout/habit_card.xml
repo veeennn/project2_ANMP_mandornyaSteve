@@ -78,7 +78,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="end"
-                    android:text="Status" />
+                    android:text='@{habit.progress >= habit.goal ? "Completed" : "In Progress"}' />
             </LinearLayout>
 
             <LinearLayout
@@ -111,6 +111,8 @@
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:max="@{habit.goal}"
+                android:progress="@{habit.progress}"
                 android:layout_margin="10dp" />
 
             <LinearLayout
@@ -127,6 +129,7 @@
                     android:layout_weight="0"
                     android:tag = "@{habit.uuid}"
                     android:onClick="@{listener::onSub}"
+                    android:enabled="@{habit.progress > 0}"
                     android:text="-" />
 
                 <Button
@@ -137,6 +140,7 @@
                     android:layout_weight="0"
                     android:tag = "@{habit.uuid}"
                     android:onClick="@{listener::onAdd}"
+                    android:enabled="@{habit.progress < habit.goal}"
                     android:text="+" />
 
             </LinearLayout>

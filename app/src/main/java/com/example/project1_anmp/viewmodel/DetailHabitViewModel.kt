@@ -39,5 +39,4 @@ class DetailHabitViewModel (application: Application)
             habitLD.postValue(db.habitDao().selectHabit(uuid))
         }
     }
-
 }
