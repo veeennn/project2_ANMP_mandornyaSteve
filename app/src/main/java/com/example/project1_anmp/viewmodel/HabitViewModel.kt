@@ -36,7 +36,13 @@ class HabitViewModel(application: Application) : AndroidViewModel(application), 
             habitsLD.postValue(db.habitDao().selectAllHabit())
         }
     }
-
+    fun updateHabit(habit: Habit) {
+        launch {
+            val db = buildDb(getApplication())
+            db.habitDao().updateHabit(habit)
+            habitsLD.postValue(db.habitDao().selectAllHabit())
+        }
+    }
 //    private fun getNextId(): Int {
 //        val habits = habitsLD.value
 //        if (habits == null || habits.isEmpty()) {

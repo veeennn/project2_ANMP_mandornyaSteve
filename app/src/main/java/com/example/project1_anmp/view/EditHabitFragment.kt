@@ -19,6 +19,7 @@ import com.example.project1_anmp.viewmodel.DetailHabitViewModel
 class EditHabitFragment : Fragment() {
     private lateinit var binding: FragmentEditHabitBinding
     private lateinit var viewModel: DetailHabitViewModel
+    private val iconOptions = listOf("Water", "Exercise", "Book", "Meditation")
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,32 +38,22 @@ class EditHabitFragment : Fragment() {
         viewModel.fetch(uuid)
         observeViewModel()
 
-        binding.btnCreate.setOnClickListener {
-            val name = binding.txtHabit.text.toString()
-            val description = binding.txtDescription.text.toString()
-            val goalStr = binding.txtGoal.text.toString()
-            val unit = binding.txtUnit.text.toString()
-            val iconName = binding.spinnerIcon.selectedItem.toString()
+        val spinnerAdapter = android.widget.ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, iconOptions)
+        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spinnerIcon.adapter = spinnerAdapter
 
-            if (name == "") {
-                Toast.makeText(context, "`Model.kt` name is required!", Toast.LENGTH_SHORT).show()
-            } else if (description == "") {
-                Toast.makeText(context, "Description is required!", Toast.LENGTH_SHORT).show()
-            } else if (goalStr == "") {
-                Toast.makeText(context, "Goal is required!", Toast.LENGTH_SHORT).show()
-            } else {
-                val goal = Integer.parseInt(goalStr)
-                if (goal <= 0) {
-                    Toast.makeText(context, "Goal must be a positive number!", Toast.LENGTH_SHORT)
-                        .show()
+        binding.btnCreate.setOnClickListener {
+            val currentHabit = binding.habit
+            if (currentHabit != null) {
+                currentHabit.iconName = binding.spinnerIcon.selectedItem?.toString() ?: "Star"
+                if (currentHabit.name.isEmpty()) {
+                    Toast.makeText(context, "Name is required!", Toast.LENGTH_SHORT).show()
+                } else if (currentHabit.description.isEmpty()) {
+                    Toast.makeText(context, "Description is required!", Toast.LENGTH_SHORT).show()
+                } else if (currentHabit.goal <= 0) {
+                    Toast.makeText(context, "Goal must be a positive number!", Toast.LENGTH_SHORT).show()
                 } else {
-                    val habit = Habit()
-                    habit.name = name
-                    habit.description = description
-                    habit.goal = goal
-                    habit.unit = unit
-                    habit.iconName = iconName
-                    viewModel.update(habit)
+                    viewModel.update(currentHabit)
                     Toast.makeText(context, "Habit Updated!", Toast.LENGTH_SHORT).show()
                     it.findNavController().popBackStack()
                 }
@@ -73,6 +64,11 @@ class EditHabitFragment : Fragment() {
     fun observeViewModel() {
         viewModel.habitLD.observe(viewLifecycleOwner, Observer {
             binding.habit = it
+            // Set spinner selection to match the habit's iconName
+            val iconIndex = iconOptions.indexOf(it.iconName)
+            if (iconIndex >= 0) {
+                binding.spinnerIcon.setSelection(iconIndex)
+            }
         })
     }
 

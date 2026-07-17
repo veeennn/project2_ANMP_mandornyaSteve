@@ -1,5 +1,7 @@
 package com.example.project1_anmp.view
 
+import android.content.Context
+
 import android.os.Bundle
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -27,6 +29,14 @@ class LogInFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         viewModel = ViewModelProvider(this)
             .get(UserViewModel::class.java)
+
+        val sharedPref = requireActivity().getSharedPreferences("user_session", Context.MODE_PRIVATE)
+        if (sharedPref.getBoolean("is_logged_in", false)) {
+            val action = LogInFragmentDirections.actionDashboardFragment()
+            Navigation.findNavController(requireView()).navigate(action)
+            return
+        }
+
         viewModel.populateUser()
         binding.buttonLogin.setOnClickListener {
             val username = binding.txtUsername.text.toString()
@@ -34,6 +44,8 @@ class LogInFragment : Fragment() {
             viewModel.login(username, password)
 
             if (username == "student" && password == "123") {
+                val sharedPref = requireActivity().getSharedPreferences("user_session", Context.MODE_PRIVATE)
+                sharedPref.edit().putBoolean("is_logged_in", true).apply()
                 val action = LogInFragmentDirections.actionDashboardFragment()
                 Navigation.findNavController(it).navigate(action)
             } else {
@@ -46,6 +58,9 @@ class LogInFragment : Fragment() {
     private fun observeViewModel() {
         viewModel.userLD.observe(viewLifecycleOwner) { user ->
             if (user != null) {
+                val sharedPref = requireActivity().getSharedPreferences("user_session", Context.MODE_PRIVATE)
+                sharedPref.edit().putBoolean("is_logged_in", true).apply()
+
                 val action = LogInFragmentDirections.actionDashboardFragment()
                 Navigation.findNavController(requireView()).navigate(action)
             } else {
