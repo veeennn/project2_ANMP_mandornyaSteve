@@ -21,7 +21,9 @@ class DetailHabitViewModel (application: Application)
         launch{
             val db = buildDb(getApplication())
             db.habitDao().insertAll(*list.toTypedArray())
+
         }
+
     }
     fun update(habit: Habit) {
         launch {

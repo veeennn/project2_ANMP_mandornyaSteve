@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content">
+    xmlns:tools="http://schemas.android.com/tools">
+    <data>
+        <variable
+            name="habit"
+            type="com.example.project1_anmp.model.Habit" />
+        <variable
+            name="listener"
+            type="com.example.project1_anmp.view.HabitListListener" />
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
 
-    <androidx.cardview.widget.CardView
+        <androidx.cardview.widget.CardView
         android:layout_width="400dp"
         android:layout_height="200dp"
         android:layout_marginStart="16dp"
@@ -35,7 +45,8 @@
                     <ImageView
                         android:id="@+id/imageView3"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
+                        android:layout_height="match_parent"
+                        app:srcCompat="@drawable/baseline_circle_24" />
 
                 </FrameLayout>
 
@@ -49,14 +60,16 @@
                         android:id="@+id/txtName"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Habit Name"
+                        android:text="@{habit.name}"
+                        android:tag = "@{habit.uuid}"
+                        android:onClick="@{listener::onClick}"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/txtDesc"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Description" />
+                        android:text="@{habit.description}" />
                 </LinearLayout>
 
                 <TextView
@@ -83,13 +96,14 @@
 
                 <TextView
                     android:id="@+id/txtProgress"
-                    android:layout_width="wrap_content"
+                    android:layout_width="237dp"
                     android:layout_height="wrap_content"
                     android:layout_margin="10dp"
                     android:layout_weight="1"
                     android:gravity="end"
-                    android:text="0/0"
+                    android:text='@{habit.progress + " / " + habit.goal}'
                     android:textStyle="bold" />
+                <!-- text pada unit / goal menggunakan string agar dapat di concatenate langsung karena tidak bisa 2 x kurung kurawal -->
             </LinearLayout>
 
             <ProgressBar
@@ -111,6 +125,8 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_weight="0"
+                    android:tag = "@{habit.uuid}"
+                    android:onClick="@{listener::onSub}"
                     android:text="-" />
 
                 <Button
@@ -119,10 +135,13 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:layout_weight="0"
+                    android:tag = "@{habit.uuid}"
+                    android:onClick="@{listener::onAdd}"
                     android:text="+" />
 
             </LinearLayout>
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

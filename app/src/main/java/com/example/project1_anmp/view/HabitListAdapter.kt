@@ -1,5 +1,6 @@
 package com.example.project1_anmp.view
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.navigation.findNavController
@@ -23,7 +24,7 @@ class HabitListAdapter(
 
     override fun onBindViewHolder(holder: HabitViewHolder, position: Int) {
         val habit = habits[position]
-
+        Log.d("Adapter", "Binding position $position")
         holder.binding.txtName.text = habit.name
         holder.binding.txtDesc.text = habit.description
 

@@ -1,6 +1,7 @@
 package com.example.project1_anmp.view
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -44,6 +45,7 @@ class DashboardFragment : Fragment() {
     fun observeViewModel() {
         viewModel.habitsLD.observe(viewLifecycleOwner, Observer {
             habitListAdapter.updateHabitList(it)
+            Log.d("Dashboard", "Jumlah habit = ${it.size}")
             if(it.isEmpty()) {
                 binding.recyclerView.visibility = View.GONE
             } else {

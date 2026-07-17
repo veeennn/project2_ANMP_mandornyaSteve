@@ -67,6 +67,7 @@ class NewHabitFragment : Fragment() {
                     viewModel.addHabit(list)
                     Toast.makeText(context, "Habit created!", Toast.LENGTH_SHORT).show()
                     it.findNavController().popBackStack()
+
                 }
             }
         }
