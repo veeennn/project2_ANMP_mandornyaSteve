@@ -140,7 +140,7 @@
                     android:layout_weight="0"
                     android:tag = "@{habit.uuid}"
                     android:onClick="@{listener::onAdd}"
-                    android:enabled="@{habit.progress < habit.goal}"
+                    android:enabled="@{habit.goal > habit.progress}"
                     android:text="+" />
 
             </LinearLayout>
